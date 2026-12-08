@@ -20,6 +20,17 @@ rm(list = ls(all = TRUE))
 # setwd("C:/Users/jennifer.selgrath/Documents/research/r_projects/bab_survey_jcs")
 setwd("C:/Users/jennifer.selgrath/Documents/r_projects/bab_survey_jcs")
 
+# -------------------------
+# supporting codes -----
+
+# pull california coastal counties
+source("./bin/ca_coastal_counties.R")
+# input:        ./gis_data/zip_codes_ca/california_zip_codes4.shp
+#               ./gis_data/coastal_zone_polygon/coastal_zone_polygon.shp
+#               G:/My Drive/research/gis/ca_bounadries_waters/Coastline_CA.shp
+#               ./gis_data/zip_coastal/zip_coastal_1mile.shp
+# output:       ./gis_results/zip_coastal_no_sf_bay.shp
+#               ./doc/zip_coastal_1mile.csv
 
 # ------------------------------
 # undergrad project 1: cleaned comments - q32, q50 in two phases of data collection

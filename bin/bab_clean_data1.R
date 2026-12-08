@@ -36,6 +36,16 @@ d1$QDemographic_PrimaryZip[d1$QDemographic_PrimaryZip=="82691"]<-"92691"
 d1
 colnames(d1)
 
+txt <- paste(unlist(d1[1, ], use.names = FALSE), collapse = "\t")
+txt
+writeClipboard(txt)
+write.table(d1[1, ], "clipboard", sep = "\t", row.names = FALSE, col.names = TRUE)
+
+writeClipboard(d1[1,])
+
+vals <- as.character(unlist(d1[1, ], use.names = FALSE))
+writeClipboard(paste(vals, collapse = "\n"))
+
 ##Save row with question Specific Prompts for later
 # view(d1[1,]) # prompts
 tail(d1[2,]) # I think this row is not needed
