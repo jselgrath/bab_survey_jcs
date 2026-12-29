@@ -310,9 +310,19 @@ source("./bin/q_management_priorities.R")#  "./bin/taylor_08.20.2025_demographic
 #  
 
 
+# travel time ----------------
+source("./bin/bab_graph_travel_time.R")
+# input:   
+#              
+# output:   
+#  
 
-
-
+# travel time and visit freq from zip population weighted centroid ----------------
+source("./bin/bab_graph_travel_time.R")
+# input:   
+#              
+# output:   
+#  
 
 
 
