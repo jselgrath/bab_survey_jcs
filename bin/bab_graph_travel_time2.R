@@ -108,7 +108,7 @@ d3 %>%
   theme(
     legend.position = "none",
     axis.text.x = element_text(angle = 90, hjust = 1))
-
+ggsave("./doc/bab_graph_dist_freq.png")
 
 # graph distribution of day vs overnight trips  -----
 # NOTE: geom_density() scales each group separately so its area equals 1, the plot shows relative shape rather than raw sample size (n)
@@ -128,7 +128,7 @@ d3 %>%
     scale_fill_viridis_d(option = "mako", begin = 0.3, end = 0.7, direction = -1) +
   theme_minimal()
 
-ggsave("./doc/fig_dist_type_density_log.png", width = 12, height = 10, units = "in", dpi = 300, bg = "white")
+ggsave("./doc/bab_graph_dist_type_density_log.png", width = 12, height = 10, units = "in", dpi = 300, bg = "white")
 
 
 d3 %>%
@@ -143,7 +143,7 @@ d3 %>%
     scale_fill_viridis_d(option = "mako", begin = 0.3, end = 0.7, direction = -1) +
   theme_minimal()
 
-ggsave("./doc/fig_dist_type_density.png", width = 12, height = 10, units = "in", dpi = 300, bg = "white")
+ggsave("./doc/bab_graph_dist_type_density.png", width = 12, height = 10, units = "in", dpi = 300, bg = "white")
 
 # by frequency----------
 d3 %>%
@@ -173,11 +173,11 @@ d3 %>%
   scale_fill_viridis_d(option = "mako", begin = 0.3, end = 0.7, direction = -1) +
   theme_minimal()
 
-ggsave("./doc/fig_dist_freq_density.png", width = 12, height = 10, units = "in", dpi = 300, bg = "white")
+ggsave("./doc/bab_graph_freq_dist_density.png", width = 12, height = 10, units = "in", dpi = 300, bg = "white")
 
 
 # 1. Table of sample sizes (n) across candidate distance cutoffs
-cutoffs <- c(0, 10, 20, 30, 50, 75, 100, 150, 250)
+cutoffs <- c(0, 10, 15, 20, 30, 50, 75, 100, 150, 250)
 
 d3 %>%
   filter(!is.na(Distance), !is.na(Frequency)) %>%
@@ -185,6 +185,7 @@ d3 %>%
   count(dist_bin, Frequency) %>%
   pivot_wider(names_from = Frequency, values_from = n, values_fill = 0) %>%
   mutate(total_n = rowSums(across(where(is.numeric))))
+
 
 # 2. Plot exact cumulative counts (how many people remain at or beyond X km)
 # wherever your Several times per week line crosses below ~30 is the exact distance where your power to compare all five Frequency levels starts breaking down. ~ 50km
@@ -205,9 +206,9 @@ d3 %>%
   ) +
   theme_minimal()
 
-ggsave("./doc/fig_dist_freq_sample_sz.png", width = 12, height = 10, units = "in", dpi = 300, bg = "white")
+ggsave("./doc/bab_graph_freq_dist_sample_sz.png", width = 12, height = 10, units = "in", dpi = 300, bg = "white")
 
-# conditional infrence tree -----
+# conditional inference tree -----
 # Filter NAs and ensure Frequency is an ordered factor
 d_tree <- d3 %>%
   filter(!is.na(Distance), !is.na(Frequency)) %>%
@@ -216,9 +217,16 @@ d_tree <- d3 %>%
 # Fit conditional inference tree (minbucket prevents tiny, underpowered splits)
 ct <- ctree(Frequency ~ Distance, data = d_tree, control = ctree_control(minbucket = 30))
 
-# Print exact cutoffs and plot
+# Print exact cutoffs
 print(ct)
+
+# View in RStudio plot pane
 plot(ct)
+
+# Save using png() + dev.off() (not ggsave)
+png("./doc/bab_graph_freq_dist_cart.png", width = 12, height = 8, units = "in", res = 300, bg = "white")
+# plot(ct)
+# dev.off()
 
 
 # elbow breaks ------
@@ -229,13 +237,16 @@ d_seg <- d3 %>%
 # 1. Fit a simple base linear model
 m_base <- lm(freq_num ~ Distance, data = d_seg)
 
-# 2. Estimate 2 breakpoints (you can seed psi with rough guesses like 20 and 75 km)
+# 2. Estimate 2 breakpoints (seed psi with rough guesses like 20 and 75 km)
 m_seg <- segmented(m_base, seg.Z = ~Distance, psi = c(20, 75))
 
 # View exact breakpoints, standard errors, and slopes in each zone
 summary(m_seg)
 confint(m_seg) # 95% CIs for each cutoff
 
-# Plot fitted piecewise curve
+# View in RStudio plot pane
 plot(m_seg, ylim = c(1, 5), xlab = "Distance (km)", ylab = "Visit Freq (1=Weekly, 5=<Yearly)")
 
+# Save 
+png("./doc/bab_graph_freq_dist_piecewise.png", width = 10, height = 7, units = "in", res = 300, bg = "white")
+# dev.off()

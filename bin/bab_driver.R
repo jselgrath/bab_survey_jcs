@@ -324,7 +324,15 @@ source("./bin/bab_graph_travel_time.R")
 # output:   
 #  
 
-
+source("./bin/bab_graph_travel_time2.R")
+# input:   
+#              
+# output:       ./doc/bab_graph_dist_freq.png
+#               ./doc/fig_dist_freq_density_log.png
+#               ./doc/fig_dist_freq_sample_sz.png
+#               ./doc/bab_graph_travel_freq_cart.png
+#               ./doc/fig_dist_freq_density.png
+#               ./doc/bab_freq_vs_dist_piecewise.png
 
 
 
